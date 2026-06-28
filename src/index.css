@@ -1,1 +1,208 @@
 @import "tailwindcss";
+/* ── Paste this into your index.css ── */
+
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; font-family: 'Inter', sans-serif; }
+body { background: #050e0a; color: #e2fef4; overflow-x: hidden; margin: 0; padding: 0; }
+
+/* ── Tailwind font-inter utility ── */
+.font-inter { font-family: 'Inter', sans-serif; }
+
+/* ── Animated gradient text ── */
+.grad-green {
+  background: linear-gradient(270deg, #00e676, #69f0ae, #00c8ff, #00e676);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gShift 4s ease infinite;
+}
+.grad-warm {
+  background: linear-gradient(270deg, #f97316, #ef4444, #f59e0b, #f97316);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gShift 3s ease infinite;
+}
+.grad-purple {
+  background: linear-gradient(270deg, #a855f7, #6366f1, #ec4899, #a855f7);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gShift 3.5s ease infinite;
+}
+@keyframes gShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Glass panels ── */
+.glass {
+  background: rgba(0, 200, 150, 0.07);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 230, 118, 0.15);
+}
+
+/* ── Card hover ── */
+.card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: default;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 48px rgba(0, 200, 130, 0.14);
+}
+
+/* ── Fade-in on scroll ── */
+.fi {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.fi.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Floating orb ── */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(70px);
+}
+.of { animation: orbF 7s ease-in-out infinite; }
+@keyframes orbF {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%       { transform: translateY(-18px) scale(1.04); }
+}
+
+/* ── Pulsing dot ── */
+.ldot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #00e676;
+  border-radius: 50%;
+  margin-right: 7px;
+  animation: pdot 1.6s ease-in-out infinite;
+}
+@keyframes pdot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: .3; transform: scale(.75); }
+}
+
+/* ── Hero float ── */
+.hf { animation: hfloat 4.5s ease-in-out infinite; }
+@keyframes hfloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+/* ── Nav link with underline ── */
+.nav-a {
+  position: relative;
+  color: rgba(200, 255, 230, .68);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding-bottom: 2px;
+  transition: color .2s;
+}
+.nav-a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00c896, #00e676);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transition: transform .2s;
+}
+.nav-a:hover { color: #00e676; }
+.nav-a:hover::after { transform: scaleX(1); }
+
+/* ── Buttons ── */
+.btn-g {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #00c896, #00e676);
+  color: #040d07;
+  font-weight: 800;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  padding: 13px 26px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 6px 28px rgba(0, 200, 130, .42);
+  transition: transform .2s, box-shadow .2s;
+}
+.btn-g:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(0, 200, 130, .55);
+}
+.btn-o {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 230, 118, .08);
+  border: 1.5px solid rgba(0, 230, 118, .35);
+  color: #00e676;
+  font-weight: 700;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  padding: 12px 26px;
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s, transform .2s;
+}
+.btn-o:hover {
+  background: rgba(0, 230, 118, .16);
+  transform: translateY(-2px);
+}
+
+/* ── Form inputs ── */
+.finput {
+  width: 100%;
+  padding: 13px 16px;
+  box-sizing: border-box;
+  background: rgba(0, 200, 130, .06);
+  border: 1px solid rgba(0, 230, 118, .2);
+  border-radius: 14px;
+  color: #e2fef4;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+  font-family: 'Inter', sans-serif;
+}
+.finput::placeholder { color: rgba(180, 240, 210, .3); }
+.finput:focus {
+  border-color: #00e676;
+  box-shadow: 0 0 0 3px rgba(0, 230, 118, .1);
+}
+
+/* ── Pop-in animation ── */
+@keyframes popIn {
+  0%   { transform: scale(.6); opacity: 0; }
+  70%  { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop-in { animation: popIn .45s ease forwards; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar        { width: 5px; }
+::-webkit-scrollbar-track  { background: #050e0a; }
+::-webkit-scrollbar-thumb  { background: #00c896; border-radius: 3px; }
